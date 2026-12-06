@@ -84,6 +84,22 @@ public class EnumHandler<T extends Enum<T>> {
 		return MethodHandler.newInstance(clazz, params);
 	}
 
+	public T newEnumInstanceTyped(String name, int ordinal, Class<?>[] paramTypes, Object... param) {
+		Object[] params = new Object[param.length + 2];
+		Class<?>[] parameterTypes = new Class[paramTypes.length + 2];
+
+		params[0] = name;
+		params[1] = ordinal;
+
+		parameterTypes[0] = String.class;
+		parameterTypes[1] = int.class;
+
+		System.arraycopy(param, 0, params, 2, param.length);
+		System.arraycopy(paramTypes, 0, parameterTypes, 2, paramTypes.length);
+
+		return MethodHandler.newInstanceTyped(clazz, parameterTypes, params);
+	}
+
 	/**
 	 * Create an enumeration instance and insert it at the end of the enumeration
 	 *

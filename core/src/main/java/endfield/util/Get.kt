@@ -4,3 +4,6 @@ package endfield.util
 fun sneakyThrow(t: Throwable): RuntimeException {
 	throw t
 }
+
+@Suppress("UNCHECKED_CAST")
+fun <T> Class<*>.self(): Class<T> = this as Class<T>

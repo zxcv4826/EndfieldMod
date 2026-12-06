@@ -34,12 +34,13 @@ public final class RuntimeAspector {
 		Aspector aspector;
 		@Nullable PackageAccessHandler packageAccessor;
 
-		BytecodeLoader aspectLoader = new BytecodeClassLoader(getClass().getClassLoader());
+		BytecodeLoader aspectLoader;
 
-		public AspectDelegate(ClassAccessor acce, Aspector aspe, @Nullable PackageAccessHandler packAcce) {
-			accessor = acce;
-			aspector = aspe;
-			packageAccessor = packAcce;
+		public AspectDelegate(ClassAccessor classAccessor, Aspector aspen, @Nullable PackageAccessHandler packageAccessHandler) {
+			accessor = classAccessor;
+			aspector = aspen;
+			packageAccessor = packageAccessHandler;
+			aspectLoader = new BytecodeClassLoader(getClass().getClassLoader());
 		}
 
 		public void use(BytecodeLoader loader) {
@@ -93,6 +94,8 @@ public final class RuntimeAspector {
 			}
 
 			public void load(BytecodeLoader loader) {
+				if (loader == null) throw new NullPointerException();
+
 				if (aspectClass == null) {
 					aspectClass = decl.load(loader);
 				}
